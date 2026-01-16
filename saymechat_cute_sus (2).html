@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SayMeChat 👁️💓🐾</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Comic Sans MS", "Poppins", Arial, sans-serif;
+    background: radial-gradient(circle, #f8c8ff, #c59bff, #9b6bff);
+    color: #2b0a3d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+.fog {position: fixed; width: 200%; height: 200%; top: -50%; left: -50%; background: radial-gradient(circle, rgba(255,182,193,0.4), rgba(216,180,254,0.1)); filter: blur(40px); animation: drift 12s infinite alternate ease-in-out; pointer-events: none;}
+.fog2 {position: fixed; width: 200%; height: 200%; top: -60%; left: -40%; background: radial-gradient(circle, rgba(255,105,180,0.3), rgba(155,107,255,0.1)); filter: blur(50px); animation: drift 15s infinite alternate-reverse ease-in-out; pointer-events: none;}
+@keyframes drift {0% {transform: translateX(-5%) translateY(-2%);} 100% {transform: translateX(5%) translateY(2%);}}
+.heart-bg {position: fixed; width: 220px; height: 200px; background: #ff1493; transform: rotate(-45deg); filter: blur(2px); animation: beat 1.2s infinite ease-in-out; opacity: 0.6; transition: transform 0.15s ease-out;}
+.heart-bg:before, .heart-bg:after {content: ""; position: absolute; width: 220px; height: 200px; background: #ff1493; border-radius: 50%;}
+.heart-bg:before { top: -100px; left: 0; }
+.heart-bg:after { left: 100px; top: 0; }
+@keyframes beat {0% {transform: scale(1) rotate(-45deg);} 50% {transform: scale(1.08) rotate(-45deg);} 100% {transform: scale(1) rotate(-45deg);}}
+.eye-tracker {position: fixed; top: 20px; right: 20px; display: flex; gap: 10px;}
+.eye {width: 50px; height: 50px; background: white; border-radius: 50%; border: 3px solid #ff69b4; position: relative; overflow: hidden; transition: height 0.08s ease-in-out;}
+.pupil {width: 18px; height: 18px; background: #2b0a3d; border-radius: 50%; position: absolute; top: 16px; left: 16px; transition: transform 0.05s linear;}
+.cat {position: fixed; bottom: 10px; left: 10px; font-size: 60px; transform: translateX(-40%); animation: peek 4s infinite ease-in-out;}
+@keyframes peek {0% {transform: translateX(-40%) translateY(10px);} 50% {transform: translateX(0%) translateY(0px);} 100% {transform: translateX(-40%) translateY(10px);}}
+.container {background: rgba(255, 255, 255, 0.85); padding: 25px; border-radius: 20px; width: 360px; box-shadow: 0 0 25px rgba(255, 105, 180, 0.4); border: 3px dashed #ff69b4; position: relative; z-index: 2;}
+h1 {text-align: center; color: #ff1493; text-shadow: 2px 2px #ffd1dc;}
+.chat-box {height: 260px; background: #fff0f6; border-radius: 15px; padding: 10px; overflow-y: auto; margin-bottom: 10px; border: 2px solid #ffb6c1;}
+.chat-box p {background: #ffe4f1; padding: 6px; border-radius: 10px;}
+input {width: 70%; padding: 8px; border-radius: 12px; border: 2px solid #ffb6c1; background: #fff0f6;}
+button {padding: 8px 10px; border: none; border-radius: 12px; background: #ff69b4; color: white; cursor: pointer; font-weight: bold;}
+button:hover {background: #ff1493;}
+.footer {text-align: center; font-size: 12px; margin-top: 8px; color: #ff69b4;}
+</style>
+</head>
+<body>
+<div class="fog"></div>
+<div class="fog2"></div>
+<div class="heart-bg" id="heart"></div>
+<div class="eye-tracker">
+    <div class="eye"><div class="pupil"></div></div>
+    <div class="eye"><div class="pupil"></div></div>
+</div>
+<div class="cat">😼🐾</div>
+<div class="container">
+    <h1>💖 SayMeChat 👁️</h1>
+    <div class="chat-box" id="chat">
+        <p><strong>System:</strong> Hiii bestie… everything is watching you now 👁️💓🐾</p>
+    </div>
+    <input id="msg" placeholder="Type something... I feel it...">
+    <button onclick="send()">Send</button>
+    <div class="footer">☆ blink and I’ll know ☆</div>
+</div>
+<script>
+function send() {
+    let chat = document.getElementById("chat");
+    let msg = document.getElementById("msg").value;
+    if (msg.trim() === "") return;
+    let p = document.createElement("p");
+    p.innerHTML = "<strong>You:</strong> " + msg;
+    chat.appendChild(p);
+    document.getElementById("msg").value = "";
+    chat.scrollTop = chat.scrollHeight;
+}
+document.addEventListener("mousemove", (event) => {
+    const pupils = document.querySelectorAll(".pupil");
+    pupils.forEach((pupil) => {
+        const eye = pupil.parentElement;
+        const eyeRect = eye.getBoundingClientRect();
+        const eyeCenterX = eyeRect.left + eyeRect.width / 2;
+        const eyeCenterY = eyeRect.top + eyeRect.height / 2;
+        const angle = Math.atan2(event.clientY - eyeCenterY, event.clientX - eyeCenterX);
+        const maxMove = 10;
+        const x = Math.cos(angle) * maxMove;
+        const y = Math.sin(angle) * maxMove;
+        pupil.style.transform = `translate(${x}px, ${y}px)`;
+    });
+});
+setInterval(() => {
+    const eyes = document.querySelectorAll(".eye");
+    eyes.forEach(eye => {
+        eye.style.height = "2px";
+        setTimeout(() => eye.style.height = "50px", 120);
+    });
+}, 5000);
+const heart = document.getElementById("heart");
+const input = document.getElementById("msg");
+input.addEventListener("input", () => {
+    const length = input.value.length;
+    const scale = 1 + Math.min(length / 50, 0.4);
+    heart.style.transform = `scale(${scale}) rotate(-45deg)`;
+});
+input.addEventListener("blur", () => {
+    heart.style.transform = "scale(1) rotate(-45deg)";
+});
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playHeartbeat() {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(90, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0, audioCtx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.4, audioCtx.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+}
+setInterval(playHeartbeat, 1200);
+playHeartbeat();
+</script>
+</body>
+</html>
